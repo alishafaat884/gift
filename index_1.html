@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiftHub - Find the Perfect Gift for Every Occasion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <h1>🎁 GiftHub</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav__item nav-btn" data-page="home">Home</button>
+                    <button class="nav__item nav-btn" data-page="products">Products</button>
+                    <button class="nav__item nav-btn cart-btn" data-page="cart">
+                        Cart (<span class="cart-count">0</span>)
+                    </button>
+                    <div class="nav__auth">
+                        <button class="btn btn--sm btn--outline nav-btn" data-page="login">Login</button>
+                        <button class="btn btn--sm btn--primary nav-btn" data-page="seller-login">Sell</button>
+                    </div>
+                </nav>
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav hidden">
+        <button class="nav__item nav-btn" data-page="home">Home</button>
+        <button class="nav__item nav-btn" data-page="products">Products</button>
+        <button class="nav__item nav-btn" data-page="cart">Cart (<span class="cart-count">0</span>)</button>
+        <button class="nav__item nav-btn" data-page="login">Login</button>
+        <button class="nav__item nav-btn" data-page="seller-login">Sell</button>
+    </div>
+
+    <main class="main">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="container">
+                    <div class="hero__content">
+                        <h1 class="hero__title">Find the Perfect Gift for Every Occasion</h1>
+                        <p class="hero__subtitle">Discover thoughtful gifts from local artisans and trusted sellers</p>
+                        <div class="search-bar">
+                            <input type="text" placeholder="Search for gifts..." id="search-input">
+                            <button class="btn btn--primary search-btn">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div class="categories-section">
+                <div class="container">
+                    <div class="category-group">
+                        <h2>Shop by Relationship</h2>
+                        <div class="category-grid">
+                            <button class="category-card category-filter" data-filter="relationship" data-value="lover">
+                                <span class="category-icon">💕</span>
+                                <span class="category-name">Lover</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="relationship" data-value="friend">
+                                <span class="category-icon">👫</span>
+                                <span class="category-name">Friend</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="relationship" data-value="family">
+                                <span class="category-icon">👨‍👩‍👧‍👦</span>
+                                <span class="category-name">Family</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="relationship" data-value="colleague">
+                                <span class="category-icon">👔</span>
+                                <span class="category-name">Colleague</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="category-group">
+                        <h2>Shop by Age Group</h2>
+                        <div class="category-grid">
+                            <button class="category-card category-filter" data-filter="age_group" data-value="0-4">
+                                <span class="category-icon">🍼</span>
+                                <span class="category-name">0-4 years</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="age_group" data-value="5-8">
+                                <span class="category-icon">🧸</span>
+                                <span class="category-name">5-8 years</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="age_group" data-value="9-12">
+                                <span class="category-icon">🎮</span>
+                                <span class="category-name">9-12 years</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="age_group" data-value="13-18">
+                                <span class="category-icon">🎧</span>
+                                <span class="category-name">13-18 years</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="age_group" data-value="18+">
+                                <span class="category-icon">🎯</span>
+                                <span class="category-name">18+ years</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="category-group">
+                        <h2>Shop by Occasion</h2>
+                        <div class="category-grid">
+                            <button class="category-card category-filter" data-filter="occasion" data-value="birthday">
+                                <span class="category-icon">🎂</span>
+                                <span class="category-name">Birthday</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="occasion" data-value="anniversary">
+                                <span class="category-icon">💐</span>
+                                <span class="category-name">Anniversary</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="occasion" data-value="festival">
+                                <span class="category-icon">🎊</span>
+                                <span class="category-name">Festival</span>
+                            </button>
+                            <button class="category-card category-filter" data-filter="occasion" data-value="valentine">
+                                <span class="category-icon">❤️</span>
+                                <span class="category-name">Valentine's Day</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Products -->
+            <div class="featured-section">
+                <div class="container">
+                    <h2>Featured Products</h2>
+                    <div class="products-grid" id="featured-products">
+                        <!-- Products will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Page -->
+        <section id="products-page" class="page hidden">
+            <div class="container">
+                <div class="products-layout">
+                    <aside class="filters-sidebar">
+                        <h3>Filters</h3>
+                        <div class="filter-group">
+                            <h4>Price Range</h4>
+                            <select id="price-filter" class="form-control">
+                                <option value="">All Prices</option>
+                                <option value="0-500">Under ₹500</option>
+                                <option value="500-1000">₹500 - ₹1000</option>
+                                <option value="1000-2000">₹1000 - ₹2000</option>
+                                <option value="2000+">Above ₹2000</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Category</h4>
+                            <select id="category-filter" class="form-control">
+                                <option value="">All Categories</option>
+                                <option value="home_decor">Home Decor</option>
+                                <option value="toys">Toys</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="food">Food & Beverages</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Sort By</h4>
+                            <select id="sort-filter" class="form-control">
+                                <option value="name">Name</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Rating</option>
+                            </select>
+                        </div>
+                    </aside>
+                    <div class="products-content">
+                        <div class="products-header">
+                            <h2 id="products-title">All Products</h2>
+                            <span id="products-count">8 products found</span>
+                        </div>
+                        <div class="products-grid" id="all-products">
+                            <!-- Products will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Page -->
+        <section id="product-detail-page" class="page hidden">
+            <div class="container">
+                <div class="product-detail" id="product-detail">
+                    <!-- Product detail will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cart-page" class="page hidden">
+            <div class="container">
+                <h2>Shopping Cart</h2>
+                <div class="cart-layout">
+                    <div class="cart-items" id="cart-items">
+                        <!-- Cart items will be populated by JavaScript -->
+                    </div>
+                    <div class="cart-summary">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Order Summary</h3>
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="cart-subtotal">₹0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Shipping:</span>
+                                    <span>₹50</span>
+                                </div>
+                                <hr>
+                                <div class="summary-row total">
+                                    <span>Total:</span>
+                                    <span id="cart-total">₹50</span>
+                                </div>
+                                <button class="btn btn--primary btn--full-width" id="checkout-btn">
+                                    Proceed to Checkout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkout-page" class="page hidden">
+            <div class="container">
+                <h2>Checkout</h2>
+                <div class="checkout-layout">
+                    <div class="checkout-form">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Delivery Address</h3>
+                                <form id="checkout-form">
+                                    <div class="form-group">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Address</label>
+                                        <textarea class="form-control" rows="3" required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">City</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Pincode</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Payment Method</h3>
+                                <div class="payment-methods">
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="upi" checked>
+                                        <span>💳 UPI Payment</span>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="card">
+                                        <span>💳 Credit/Debit Card</span>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="wallet">
+                                        <span>💰 Digital Wallet</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Order Summary</h3>
+                                <div id="checkout-items">
+                                    <!-- Order items -->
+                                </div>
+                                <hr>
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="checkout-subtotal">₹0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Shipping:</span>
+                                    <span>₹50</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total:</span>
+                                    <span id="checkout-total">₹50</span>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width" form="checkout-form">
+                                    Place Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login-page" class="page hidden">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Login to GiftHub</h2>
+                            <form id="login-form">
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                            </form>
+                            <div class="auth-links">
+                                <button class="btn btn--outline btn--full-width nav-btn" data-page="signup">Create Account</button>
+                                <button class="btn btn--secondary btn--full-width nav-btn" data-page="admin-login">Admin Login</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seller Login -->
+        <section id="seller-login-page" class="page hidden">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Seller Login</h2>
+                            <form id="seller-login-form">
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" value="contact@craftcorner.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" value="password123" required>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width">Login to Dashboard</button>
+                            </form>
+                            <div class="auth-links">
+                                <button class="btn btn--outline btn--full-width nav-btn" data-page="seller-signup">Register as Seller</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seller Dashboard -->
+        <section id="seller-dashboard-page" class="page hidden">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Seller Dashboard</h2>
+                    <button class="btn btn--outline" onclick="logout()">Logout</button>
+                </div>
+                
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="products">My Products</button>
+                    <button class="tab-btn" data-tab="orders">Orders</button>
+                    <button class="tab-btn" data-tab="analytics">Analytics</button>
+                    <button class="tab-btn" data-tab="add-product">Add Product</button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- Products Tab -->
+                    <div id="products-tab" class="tab-pane active">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>My Products</h3>
+                                <div class="table-container">
+                                    <table class="products-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Price</th>
+                                                <th>Category</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="seller-products">
+                                            <!-- Products will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div id="orders-tab" class="tab-pane hidden">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Recent Orders</h3>
+                                <div id="seller-orders">
+                                    <!-- Orders will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div id="analytics-tab" class="tab-pane hidden">
+                        <div class="analytics-grid">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>Total Revenue</h4>
+                                    <div class="metric-value">₹12,450</div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>Total Orders</h4>
+                                    <div class="metric-value">34</div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>Products Listed</h4>
+                                    <div class="metric-value">12</div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>Average Rating</h4>
+                                    <div class="metric-value">4.8 ⭐</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Product Tab -->
+                    <div id="add-product-tab" class="tab-pane hidden">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Add New Product</h3>
+                                <form id="add-product-form">
+                                    <div class="form-group">
+                                        <label class="form-label">Product Name</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Price (₹)</label>
+                                        <input type="number" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Category</label>
+                                        <select class="form-control" required>
+                                            <option value="">Select Category</option>
+                                            <option value="home_decor">Home Decor</option>
+                                            <option value="toys">Toys</option>
+                                            <option value="electronics">Electronics</option>
+                                            <option value="accessories">Accessories</option>
+                                            <option value="food">Food & Beverages</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Description</label>
+                                        <textarea class="form-control" rows="4" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary">Add Product</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin-login-page" class="page hidden">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Admin Login</h2>
+                            <form id="admin-login-form">
+                                <div class="form-group">
+                                    <label class="form-label">Admin Email</label>
+                                    <input type="email" class="form-control" value="admin@gifthub.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" value="admin123" required>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width">Login to Admin Panel</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin-dashboard-page" class="page hidden">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Admin Dashboard</h2>
+                    <button class="btn btn--outline" onclick="logout()">Logout</button>
+                </div>
+                
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="overview">Overview</button>
+                    <button class="tab-btn" data-tab="sellers">Sellers</button>
+                    <button class="tab-btn" data-tab="products-approval">Products</button>
+                    <button class="tab-btn" data-tab="all-orders">Orders</button>
+                    <button class="tab-btn" data-tab="settings">Settings</button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- Overview Tab -->
+                    <div id="overview-tab" class="tab-pane active">
+                        <div class="analytics-grid">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>Total Revenue</h4>
+                                    <div class="metric-value">₹1,24,500</div>
+                                    <div class="metric-change">+12.5% this month</div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>Active Sellers</h4>
+                                    <div class="metric-value">23</div>
+                                    <div class="metric-change">+3 new this week</div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>Total Products</h4>
+                                    <div class="metric-value">156</div>
+                                    <div class="metric-change">+8 pending approval</div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>Total Orders</h4>
+                                    <div class="metric-value">342</div>
+                                    <div class="metric-change">+15% this month</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sellers Management -->
+                    <div id="sellers-tab" class="tab-pane hidden">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Seller Management</h3>
+                                <div class="table-container">
+                                    <table class="products-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Seller Name</th>
+                                                <th>Email</th>
+                                                <th>Products</th>
+                                                <th>Rating</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-sellers">
+                                            <!-- Sellers will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Approval -->
+                    <div id="products-approval-tab" class="tab-pane hidden">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Product Approvals</h3>
+                                <div id="pending-products">
+                                    <!-- Pending products will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- All Orders -->
+                    <div id="all-orders-tab" class="tab-pane hidden">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>All Orders</h3>
+                                <div id="admin-orders">
+                                    <!-- Orders will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings -->
+                    <div id="settings-tab" class="tab-pane hidden">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Platform Settings</h3>
+                                <form id="admin-settings-form">
+                                    <div class="form-group">
+                                        <label class="form-label">Platform Commission (%)</label>
+                                        <input type="number" class="form-control" value="15" min="0" max="30">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Minimum Order Value (₹)</label>
+                                        <input type="number" class="form-control" value="199">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Shipping Fee (₹)</label>
+                                        <input type="number" class="form-control" value="50">
+                                    </div>
+                                    <button type="submit" class="btn btn--primary">Save Settings</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Success Page -->
+        <section id="order-success-page" class="page hidden">
+            <div class="container">
+                <div class="success-container">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="success-icon">✅</div>
+                            <h2>Order Placed Successfully!</h2>
+                            <p>Thank you for your order. We'll send you a confirmation email shortly.</p>
+                            <div class="order-details" id="success-order-details">
+                                <!-- Order details will be populated -->
+                            </div>
+                            <div class="success-actions">
+                                <button class="btn btn--primary nav-btn" data-page="home">Continue Shopping</button>
+                                <button class="btn btn--outline nav-btn" data-page="orders">View Orders</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>GiftHub</h4>
+                    <p>Your trusted marketplace for thoughtful gifts from local artisans and sellers.</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><button class="nav-btn" data-page="home">Home</button></li>
+                        <li><button class="nav-btn" data-page="products">Products</button></li>
+                        <li><button class="nav-btn" data-page="seller-login">Become a Seller</button></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h4>Contact</h4>
+                    <p>Email: support@gifthub.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 GiftHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner">⏳</div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
